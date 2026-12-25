@@ -1,5 +1,5 @@
 from anlp_ca2_spoiler_recognition.prompts.prompt import Prompt
-from anlp_ca2_spoiler_recognition.gemini_api import GeminiAPI, Models
+from anlp_ca2_spoiler_recognition.llm_models.gemini_api import GeminiAPI, Models
 from dotenv import load_dotenv
 import os
 
