@@ -40,7 +40,7 @@ class LocalQwen:
         print("running on", device, f"  {sum(p.numel() for p in model.parameters()):,} parameters")
         return model, tokenizer, device
 
-    def call(self, prompt: str, max_new_tokens: int = 200            ) -> str:
+    def call(self, prompt: str, max_new_tokens: int = 200) -> str:
         messages = [
             {"role": "system", "content": "Du bist ein hilfreicher Assistent."},
             {"role": "user", "content": prompt},
@@ -66,6 +66,9 @@ class LocalQwen:
         new_tokens = generated_ids[0][inputs["input_ids"].shape[1]:]
         return self.tokenizer.decode(new_tokens, skip_special_tokens=True)
 
-model = LocalQwen()
 
-print(model.call("Erkläre in einem Satz, was ein Spoiler ist."))
+if(__name__ == "__main__"):
+
+    model = LocalQwen()
+
+    print(model.call("Erkläre in einem Satz, was ein Spoiler ist."))
